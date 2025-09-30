@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "Garage API",
+    "_postman_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
+    "description": "CRUD API for Garage Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Voitures",
+      "item": [
+        {
+          "name": "Create Voiture",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricule\": \"123-AB-45\",\n  \"marque\": \"Renault\",\n  \"etat\": \"en_service\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/voitures",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "voitures"]
+            }
+          }
+        },
+        {
+          "name": "Get All Voitures",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/voitures",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "voitures"]
+            }
+          }
+        },
+        {
+          "name": "Get Voiture by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/voitures/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "voitures", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Update Voiture",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"etat\": \"hors_service\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/voitures/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "voitures", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Delete Voiture",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:5000/api/voitures/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "voitures", ":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "item": [
+        {
+          "name": "Create Service",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Transport\"\n}" },
+            "url": {
+              "raw": "http://localhost:5000/api/services",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "services"]
+            }
+          }
+        },
+        {
+          "name": "Get All Services",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/services",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "services"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conducteurs",
+      "item": [
+        {
+          "name": "Create Conducteur",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Ali\",\n  \"prenom\": \"Karim\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/conducteurs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "conducteurs"]
+            }
+          }
+        },
+        {
+          "name": "Get All Conducteurs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/conducteurs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "conducteurs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Réparateurs",
+      "item": [
+        {
+          "name": "Create Réparateur",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Mehdi\",\n  \"specialite\": \"Moteur\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/reparateurs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "reparateurs"]
+            }
+          }
+        },
+        {
+          "name": "Get All Réparateurs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/reparateurs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "reparateurs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Réparations",
+      "item": [
+        {
+          "name": "Create Réparation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voiture\": \"PUT_VOITURE_ID\",\n  \"reparateur\": \"PUT_REPARATEUR_ID\",\n  \"dateDebut\": \"2025-09-08T12:00:00.000Z\",\n  \"delai\": 7,\n  \"etat\": \"en_cours\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/reparations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "reparations"]
+            }
+          }
+        },
+        {
+          "name": "Get All Réparations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/reparations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "reparations"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
